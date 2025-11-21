@@ -1,7 +1,7 @@
 import GoogleProvider from "next-auth/providers/google";
-import NextAuth from 'next-auth';
+import NextAuth, { NextAuthOptions } from 'next-auth';
 
-export const authOptions = {
+export const authOptions: NextAuthOptions = {
     providers: [
         GoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -9,6 +9,26 @@ export const authOptions = {
         })
     ],
     secret: process.env.NEXTAUTH_SECRET,
+    session: { strategy: 'jwt' as const },
+    pages: { signIn: '/auth' },
+    callbacks: {
+        async jwt({ token, user }) {
+            if (user) {
+                token.id = user.id;
+                token.email = user.email;
+                token.name = user.name;
+                token.picture = user.image;
+            }
+            return token;
+        },
+        async session({ session, token }) {
+            if (session.user) {
+                session.user.email = token.email;
+                session.user.name = token.name;
+            }
+            return session;
+        },
+    },
 }
 
 const handler = NextAuth(authOptions);
