@@ -17,8 +17,10 @@ export const getCurrentUser = async () => {
     const session = await auth();
     if (!session?.user?.email) return null;
 
-    return await prisma.user.findOne({
-        email: session.user.email
+    return prisma.user.findUnique({
+        where: {
+            email: session.user.email
+        }
     });
 };
 

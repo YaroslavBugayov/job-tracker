@@ -4,12 +4,13 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url = env("DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
 
 model User {
-  id      Int     @id @default(autoincrement())
-  userId  Int     @unique
-  name    String?
-  image   String?
+  id     Int     @id @default(autoincrement())
+  userId String  @unique
+  email  String  @unique
+  name   String?
+  image  String?
 }

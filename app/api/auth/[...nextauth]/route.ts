@@ -19,6 +19,8 @@ export const authOptions: NextAuthOptions = {
     },
     callbacks: {
         async signIn({ user }) {
+            if (!user.email) return false;
+
             const existingUser = await prisma.user.findUnique({
                 where: { email: user.email }
             });
@@ -26,6 +28,7 @@ export const authOptions: NextAuthOptions = {
             if (!existingUser) {
                 await prisma.user.create({
                     data: {
+                        userId: user.id,
                         email: user.email,
                         name: user.name,
                         image: user.image,
