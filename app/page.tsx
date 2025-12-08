@@ -1,12 +1,12 @@
 import Header from '@components/Header';
-import { auth } from '@lib/auth';
+import { getCurrentUser } from '@lib/auth';
 import { redirect } from 'next/navigation';
 
 export default async function Home() {
 
-    const session = await auth();
+    const user = await getCurrentUser();
 
-    if (!session?.user) {
+    if (!user) {
         return redirect('/auth');
     }
 
