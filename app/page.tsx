@@ -1,7 +1,7 @@
 import Header from '@components/Header';
 import { getCurrentUser } from '@lib/auth';
 import { redirect } from 'next/navigation';
-import BaseButton from '@components/BaseButton';
+import BaseButton from '@components/ui/BaseButton';
 
 export default async function Home() {
 

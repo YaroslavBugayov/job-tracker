@@ -1,4 +1,4 @@
-import GoogleAuthButton from '@components/GoogleAuthButton';
+import GoogleAuthButton from '@components/buttons/GoogleAuthButton';
 import { auth } from '@lib/auth';
 import { redirect } from 'next/navigation';
 

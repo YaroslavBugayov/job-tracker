@@ -1,5 +1,5 @@
 'use client'
-import BaseButton from '@components/BaseButton';
+import BaseButton from '@components/ui/BaseButton';
 import { signIn, signOut } from '@lib/auth';
 
 interface Props {
