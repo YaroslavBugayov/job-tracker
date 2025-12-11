@@ -1,7 +1,6 @@
 'use server';
 
 import { treeifyError, z } from 'zod';
-import { redirect } from 'next/navigation';
 import prisma from '@/prisma/prisma';
 import { revalidatePath } from 'next/cache';
 
@@ -39,8 +38,6 @@ export default async function createBoard(userId: number, state: CreateBoardActi
         description: formData.get('description'),
         userId: userId,
     });
-
-    console.log(state);
 
     if (!validatedFields.success) {
         return treeifyError(validatedFields.error)

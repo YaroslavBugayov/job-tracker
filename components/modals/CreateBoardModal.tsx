@@ -13,6 +13,8 @@ interface CreateBoardModalProps {
     readonly onClose: () => void;
 }
 
+// todo fix fields resetting
+// todo display all errors
 export default function CreateBoardModal({ isOpen, user, onClose }: CreateBoardModalProps) {
 
     const createBoardWithUserId = createBoard.bind(null, user.id);
