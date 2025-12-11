@@ -2,6 +2,7 @@ import Header from '@components/Header';
 import { getCurrentUser } from '@lib/auth';
 import { redirect } from 'next/navigation';
 import HomeContent from '@components/HomeContent';
+import prisma from '@/prisma/prisma';
 
 export default async function Home() {
 
@@ -11,11 +12,17 @@ export default async function Home() {
         return redirect('/auth');
     }
 
+    const boards = await prisma.board.findMany({
+        where: {
+            userId: user.id,
+        },
+    });
+
     return (
         <div className="flex min-h-screen font-sans">
             <main className="flex flex-col sm:items-start w-full">
                 <Header />
-                <HomeContent user={user} />
+                <HomeContent user={user} boards={boards} />
             </main>
         </div>
     );

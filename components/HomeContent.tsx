@@ -1,16 +1,18 @@
 'use client';
 
 import BaseButton from './ui/BaseButton';
-import { User } from '@prisma/client';
+import { Board, User } from '@prisma/client';
 import CreateBoardModal from '@components/modals/CreateBoardModal';
 import { useModal } from '@lib/hooks/use-modal';
 import { getCurrentUser } from '@lib/auth';
+import { redirect } from 'next/navigation';
 
 interface HomeContentProps {
     readonly user: User;
+    readonly boards: Board[];
 }
 
-export default function HomeContent({ user }: HomeContentProps) {
+export default function HomeContent({ user, boards }: HomeContentProps) {
 
     const { isOpen, open, close } = useModal();
 
@@ -22,6 +24,17 @@ export default function HomeContent({ user }: HomeContentProps) {
 
                     <div className={"flex flex-col gap-3 pt-4"}>
                         <h2 className="text-xl font-bold">Pick or create kanban board</h2>
+
+                        {
+                            boards.map((board) => (
+                                <BaseButton key={board.id}
+                                            onClick={() => redirect(`/board/${board.id}`)}
+                                >
+                                    {board.name}
+                                </BaseButton>
+                            ))
+                        }
+
                         <BaseButton variant={'sunset-5'} onClick={open}>
                             Create board
                         </BaseButton>
