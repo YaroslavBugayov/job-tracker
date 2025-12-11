@@ -6,7 +6,7 @@ import prisma from '@/prisma/prisma';
 export const auth = () => getServerSession(authOptions);
 
 export const requireAuth = async () => {
-    const session = await auth();
+    const session = await getServerSession(authOptions);
     if (!session?.user) {
         redirect('/auth');
     }

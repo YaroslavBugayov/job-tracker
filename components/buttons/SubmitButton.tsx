@@ -8,7 +8,7 @@ export default function SubmitButton() {
     const { pending } = useFormStatus();
 
     return (
-        <BaseButton disabled={pending}>
+        <BaseButton disabled={pending} type="submit" size="small">
             {pending ? 'Loading...' : 'Submit'}
         </BaseButton>
     );

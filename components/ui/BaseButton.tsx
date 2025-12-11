@@ -13,7 +13,7 @@ export default function BaseButton({
                                        ...props
                                    }: Props) {
 
-    const base = 'bg-[var(--sunset-1)] text-white p-3 rounded-lg hover:cursor-pointer';
+    const base = 'bg-[var(--sunset-1)] text-white rounded-lg hover:cursor-pointer';
     const variants = {
         'sunset-1': 'bg-[var(--sunset-1)] hover:bg-[var(--sunset-1-darker)]',
         'sunset-2': 'bg-[var(--sunset-2)] hover:bg-[var(--sunset-2-darker)]',
@@ -23,13 +23,13 @@ export default function BaseButton({
         'sunset-6': 'bg-[var(--sunset-6)] hover:bg-[var(--sunset-6-darker)] !text-(--text-dark)',
     };
     const sizes = {
-        small: 'p-2',
-        medium: 'p-3',
-        large: 'p-4',
+        small: 'py-2 px-4 text-lg',
+        medium: 'py-3 px-5 text-xl',
+        large: 'py-4 px-6 text-xl',
     };
 
     return (
-        <button className={`text-xl font-semibold tracking-wider ${base} ${variants[variant]} ${sizes[size]}`} {...props}>
+        <button className={`font-semibold tracking-wider ${base} ${variants[variant]} ${sizes[size]}`} {...props}>
             {children}
         </button>
     );
