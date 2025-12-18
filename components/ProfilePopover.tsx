@@ -34,10 +34,10 @@ export default function ProfilePopover({ user }: ProfilePopoverProps) {
     }, [isOpen]);
 
     return (
-        <div className="relative" ref={popoverRef}>
+        <div className="relative h-12" ref={popoverRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="rounded-full focus:outline-none focus:ring-2 focus:ring-(--sunset-5)"
             >
                 <Image
                     width={48}

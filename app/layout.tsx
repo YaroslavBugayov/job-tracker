@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Montserrat } from 'next/font/google';
 import './globals.css';
 import { ReactNode } from 'react';
+import Header from '@components/Header';
 
 const montserrat = Montserrat({
     variable: '--font-montserrat',
@@ -24,6 +25,7 @@ export default function RootLayout ({ children }: RootLayoutProps) {
         <body
             className={`${montserrat.variable} antialiased`}
         >
+            <Header />
             {children}
         </body>
         </html>
