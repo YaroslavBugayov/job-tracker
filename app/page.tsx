@@ -2,6 +2,7 @@ import { getCurrentUser } from '@lib/auth';
 import { redirect } from 'next/navigation';
 import HomeContent from '@components/HomeContent';
 import prisma from '@/prisma/prisma';
+import Header from '@components/Header';
 
 export default async function Home() {
 
@@ -20,6 +21,7 @@ export default async function Home() {
     return (
         <div className="flex min-h-screen font-sans">
             <main className="flex flex-col sm:items-start w-full">
+                <Header />
                 <HomeContent user={user} boards={boards} />
             </main>
         </div>

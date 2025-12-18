@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { signOut } from '@lib/auth';
 import { useEffect, useRef, useState } from 'react';

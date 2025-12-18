@@ -25,7 +25,6 @@ export default function RootLayout ({ children }: RootLayoutProps) {
         <body
             className={`${montserrat.variable} antialiased`}
         >
-            <Header />
             {children}
         </body>
         </html>
