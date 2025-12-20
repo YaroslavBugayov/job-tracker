@@ -1,20 +1,30 @@
-import { createColumn } from '@/app/actions/columns';
+import { upsertColumn } from '@/app/actions/columns';
 import { useActionState, useEffect } from 'react';
 import BaseInput from '@components/ui/BaseInput';
 import SubmitButton from '@components/buttons/SubmitButton';
+import { Column } from '@prisma/client';
+import { UpsertColumnActionState } from '@/app/actions/columns.types';
 
-interface CreateColumnFormProps {
+interface UpsertColumnFormProps {
     readonly boardId: number;
     readonly onClose: () => void;
+    readonly column?: Column;
 }
 
-export default function CreateColumnForm({ boardId, onClose }: CreateColumnFormProps) {
+export default function UpsertColumnForm({ boardId, onClose, column }: UpsertColumnFormProps) {
 
-    const createColumnWithBoardId = createColumn.bind(null, {
+    const upsertColumnWithData = upsertColumn.bind(null, {
         boardId: boardId,
+        columnId: column?.id,
     });
 
-    const [state, formAction] = useActionState(createColumnWithBoardId, {});
+    const initialState: UpsertColumnActionState = {
+        form: {
+            name: column?.name ?? '',
+        },
+    };
+
+    const [state, formAction] = useActionState(upsertColumnWithData, initialState);
 
     useEffect(() => {
         if (state?.success) {

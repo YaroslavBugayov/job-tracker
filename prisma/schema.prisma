@@ -28,11 +28,13 @@ model Board {
 }
 
 model Column {
-  id      Int    @id @default(autoincrement())
-  name    String @unique
-  boardId Int
-  board   Board  @relation(fields: [boardId], references: [id])
-  cards   Card[]
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  boardId   Int
+  board     Board    @relation(fields: [boardId], references: [id])
+  cards     Card[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Card {

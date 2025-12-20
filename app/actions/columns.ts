@@ -3,19 +3,20 @@
 import prisma from '@/prisma/prisma';
 import { revalidatePath } from 'next/cache';
 import { treeifyError, z } from 'zod';
-import { CreateColumnActionState } from '@/app/actions/columns.types';
+import { UpsertColumnActionState } from '@/app/actions/columns.types';
 
 const CreateColumnSchema = z.object({
     name: z.string().min(3).max(128),
 });
 
-export async function createColumn(
+export async function upsertColumn(
     data: {
         boardId: number,
+        columnId?: number,
     },
-    _state: CreateColumnActionState,
+    _state: UpsertColumnActionState,
     formData: FormData,
-): Promise<CreateColumnActionState> {
+): Promise<UpsertColumnActionState> {
 
     const form = {
         name: formData.get('name')?.toString() ?? '',
@@ -31,17 +32,30 @@ export async function createColumn(
     }
 
     try {
-        const column = await prisma.column.create({
-            data: {
-                name: validatedFields.data.name,
-                boardId: data.boardId,
-            },
-        })
+        let column;
+
+        if (data.columnId) {
+            column = await prisma.column.update({
+                where: {
+                    id: data.columnId,
+                },
+                data: {
+                    name: validatedFields.data.name,
+                },
+            });
+        } else {
+            column = await prisma.column.create({
+                data: {
+                    name: validatedFields.data.name,
+                    boardId: data.boardId,
+                },
+            });
+        }
 
         if (!column) {
             return {
                 success: false,
-                errors: ['Failed to create column'],
+                errors: [`Failed to ${data.columnId ? 'update' : 'create'} column`],
             };
         }
 
@@ -51,11 +65,11 @@ export async function createColumn(
             success: true
         };
     } catch (error) {
-        console.error('Failed to create column:', error);
+        console.error(`Failed to ${data.columnId ? 'update' : 'create'} column:`, error);
 
         return {
             success: false,
-            errors: ['Failed to create column'],
+            errors: [`Failed to ${data.columnId ? 'update' : 'create'} column`],
         };
     }
 }
@@ -65,6 +79,9 @@ export async function getBoardColumns(boardId: number) {
         return await prisma.column.findMany({
             where: {
                 boardId: boardId,
+            },
+            orderBy: {
+                createdAt: 'asc',
             },
         });
     } catch (error) {

@@ -6,7 +6,8 @@ import { useModals } from '@lib/hooks/use-modals';
 import UpsertBoardModal from '@components/modals/UpsertBoardModal';
 import { usePopover } from '@lib/hooks/use-popover';
 import DeleteBoardModal from '@components/modals/DeleteBoardModal';
-import CreateColumnModal from '@components/modals/CreateColumnModal';
+import UpsertColumnModal from '@components/modals/UpsertColumnModal';
+import { ChevronDown } from 'lucide-react';
 
 interface BoardPopoverProps {
     readonly children: ReactNode;
@@ -57,9 +58,13 @@ export default function BoardPopover ({ children, description, user, board }: Bo
     ];
 
     return (
-        <div className="relative h-12" ref={popoverRef}>
-            <button onClick={() => setIsOpen(prev => !prev)}>
+        <div className="relative h-12 p-2" ref={popoverRef}>
+            <button
+                onClick={() => setIsOpen(prev => !prev)}
+                className="flex items-center justify-center gap-1 hover:text-text-secondary hover:cursor-pointer transition-colors"
+            >
                 {children}
+                <ChevronDown />
             </button>
 
             {isOpen && (
@@ -85,7 +90,7 @@ export default function BoardPopover ({ children, description, user, board }: Bo
                 </div>
             )}
 
-            <CreateColumnModal isOpen={isOpenModal('createColumn')} onClose={closeModal} boardId={board.id} />
+            <UpsertColumnModal isOpen={isOpenModal('createColumn')} onClose={closeModal} boardId={board.id} />
             <UpsertBoardModal isOpen={isOpenModal('editBoardInfo')} user={user} onClose={closeModal} board={board} />
             <DeleteBoardModal isOpen={isOpenModal('deleteBoard')} boardId={board.id} onClose={closeModal} />
         </div>

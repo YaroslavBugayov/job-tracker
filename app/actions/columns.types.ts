@@ -1,4 +1,4 @@
-export type CreateColumnActionState = {
+export type UpsertColumnActionState = {
     form?: {
         name: string,
     };
