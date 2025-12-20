@@ -5,6 +5,7 @@ import { Board, User } from '@prisma/client';
 import { useModals } from '@lib/hooks/use-modals';
 import UpsertBoardModal from '@components/modals/UpsertBoardModal';
 import { usePopover } from '@lib/hooks/use-popover';
+import DeleteBoardModal from '@components/modals/DeleteBoardModal';
 
 interface BoardPopoverProps {
     readonly children: ReactNode;
@@ -72,7 +73,7 @@ export default function BoardPopover ({ children, description, user, board }: Bo
                     {
                         buttons.map((button, index) => (
                             <button
-                                className={`w-full px-4 py-3 text-left text-sm text-(--text-dark) hover:bg-gray-100 transition-colors font-medium hover:cursor-pointer ${button.className}`}
+                                className={`w-full px-4 py-3 text-left text-sm text-text-dark hover:bg-gray-100 transition-colors font-medium hover:cursor-pointer ${button.className}`}
                                 onClick={button.onClick}
                                 key={`popover-button-${index}`}
                             >
@@ -83,6 +84,7 @@ export default function BoardPopover ({ children, description, user, board }: Bo
                 </div>
             )}
 
+            <DeleteBoardModal isOpen={isOpenModal('deleteBoard')} boardId={board.id} onClose={closeModal} />
             <UpsertBoardModal isOpen={isOpenModal('editBoardInfo')} user={user} onClose={closeModal} board={board} />
         </div>
     );

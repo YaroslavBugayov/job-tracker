@@ -13,7 +13,7 @@ export default function BoardContent({ board, user }: BoardContentProps) {
 
     const headerContent = (
         <BoardPopover description={board?.description} user={user} board={board}>
-            <h2 className="p-2 hover:text-(--text-secondary) hover:cursor-pointer">{board?.name}</h2>
+            <h2 className="p-2 hover:text-text-secondary hover:cursor-pointer">{board?.name}</h2>
         </BoardPopover>
     )
 

@@ -1,7 +1,7 @@
 import BaseInput from '@components/ui/BaseInput';
 import { useActionState, useEffect } from 'react';
 import { UpsertBoardActionState } from '@/app/actions/boards.types';
-import createBoard from '@/app/actions/boards';
+import { upsertBoard } from '@/app/actions/boards';
 import SubmitButton from '@components/buttons/SubmitButton';
 import { Board, User } from '@prisma/client';
 
@@ -13,7 +13,7 @@ interface UpsertBoardFormProps {
 
 export default function UpsertBoardForm({ user, board, onClose }: UpsertBoardFormProps) {
 
-    const createBoardWithUserId = createBoard.bind(null, {
+    const upsertBoardWithUserId = upsertBoard.bind(null, {
         userId: user.id,
         boardId: board?.id,
     });
@@ -25,7 +25,7 @@ export default function UpsertBoardForm({ user, board, onClose }: UpsertBoardFor
         }
     };
 
-    const [state, formAction] = useActionState(createBoardWithUserId, initialState);
+    const [state, formAction] = useActionState(upsertBoardWithUserId, initialState);
 
     useEffect(() => {
         if (state?.success) {

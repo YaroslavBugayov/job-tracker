@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
     readonly children: ReactNode;
-    readonly variant?: 'sunset-1' | 'sunset-2' | 'sunset-3' | 'sunset-4' | 'sunset-5' | 'sunset-6';
+    readonly variant?: 'sunset-1' | 'sunset-2' | 'sunset-3' | 'sunset-4' | 'sunset-5' | 'sunset-6' | 'red';
     readonly size?: 'small' | 'medium' | 'large';
 }
 
@@ -13,7 +13,7 @@ export default function BaseButton({
                                        ...props
                                    }: Props) {
 
-    const base = 'bg-sunset-1 text-white rounded-lg hover:cursor-pointer';
+    const base = 'text-white rounded-lg hover:cursor-pointer';
     const variants = {
         'sunset-1': 'bg-sunset-1 hover:bg-sunset-1-darker',
         'sunset-2': 'bg-sunset-2 hover:bg-sunset-2-darker',
@@ -21,6 +21,7 @@ export default function BaseButton({
         'sunset-4': 'bg-sunset-4 hover:bg-sunset-4-darker',
         'sunset-5': 'bg-sunset-5 hover:bg-sunset-5-darker !text-text-dark',
         'sunset-6': 'bg-sunset-6 hover:bg-sunset-6-darker !text-text-dark',
+        'red': 'bg-red-500 hover:bg-red-600',
     };
     const sizes = {
         small: 'py-2 px-4 text-lg',
@@ -29,7 +30,10 @@ export default function BaseButton({
     };
 
     return (
-        <button className={`font-semibold tracking-wider ${base} ${variants[variant]} ${sizes[size]}`} {...props}>
+        <button
+            className={`font-semibold tracking-wider ${base} ${variant ? variants[variant] : ''} ${sizes[size]}`}
+            {...props}
+        >
             {children}
         </button>
     );

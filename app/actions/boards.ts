@@ -10,7 +10,7 @@ const UpsertBoardSchema = z.object({
     description: z.string().max(512).optional(),
 });
 
-export default async function createBoard(
+export async function upsertBoard(
     data: {
         userId: number,
         boardId: number | undefined,
@@ -64,5 +64,22 @@ export default async function createBoard(
 
     return {
         success: true,
+    };
+}
+
+export async function deleteBoard(boardId: number): Promise<{ success: boolean, error?: string }> {
+    try {
+        await prisma.board.delete({
+            where: {
+                id: boardId,
+            },
+        });
+
+        revalidatePath('/', 'page');
+
+        return { success: true };
+    } catch (error) {
+        console.error('Failed to delete board:', error);
+        return { success: false, error: 'Failed to delete board' };
     }
 }
