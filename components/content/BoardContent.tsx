@@ -3,6 +3,7 @@
 import { Board, Column, User } from '@prisma/client';
 import Header from '@components/Header';
 import BoardPopover from '@components/popovers/BoardPopover';
+import ColumnCard from '@components/cards/ColumnCard';
 
 interface BoardContentProps {
     readonly board: Board;
@@ -19,17 +20,19 @@ export default function BoardContent({ board, user, columns }: BoardContentProps
     )
 
     return (
-        <div>
+        <div className="flex flex-col h-full w-full">
             <Header content={headerContent} user={user} />
 
             <main className="p-4 h-full w-full">
-                {
-                    columns.map((column) => (
-                        <div key={column.id}>
-                            <h3>{column.name}</h3>
-                        </div>
-                    ))
-                }
+                <div className="flex h-full gap-2 divide-x divide-text-secondary divide-">
+                    {
+                        columns.map(column => (
+                            <div key={column.id} className="flex h-full gap-2 pr-2">
+                                <ColumnCard column={column} />
+                            </div>
+                        ))
+                    }
+                </div>
             </main>
         </div>
     );
