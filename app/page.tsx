@@ -1,6 +1,6 @@
 import { getCurrentUser } from '@lib/auth';
 import { redirect } from 'next/navigation';
-import HomeContent from '@components/HomeContent';
+import HomeContent from '@components/content/HomeContent';
 import prisma from '@/prisma/prisma';
 import Header from '@components/Header';
 

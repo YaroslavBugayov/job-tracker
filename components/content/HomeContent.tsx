@@ -1,8 +1,8 @@
 'use client';
 
-import BaseButton from './ui/BaseButton';
+import BaseButton from '../ui/BaseButton';
 import { Board, User } from '@prisma/client';
-import CreateBoardModal from '@components/modals/CreateBoardModal';
+import UpsertBoardModal from '@components/modals/UpsertBoardModal';
 import { useModal } from '@lib/hooks/use-modal';
 import { getCurrentUser } from '@lib/auth';
 import { redirect } from 'next/navigation';
@@ -42,7 +42,7 @@ export default function HomeContent({ user, boards }: HomeContentProps) {
                 </div>
             )}
 
-            <CreateBoardModal isOpen={isOpen} user={user} onClose={close} />
+            <UpsertBoardModal isOpen={isOpen} user={user} onClose={close} />
         </div>
     );
 };

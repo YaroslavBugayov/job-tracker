@@ -1,15 +1,14 @@
 import Link from 'next/link';
 import ProfilePopover from '@components/popovers/ProfilePopover';
-import { getCurrentUser } from '@lib/auth';
 import { ReactNode } from 'react';
+import { User } from '@prisma/client';
 
 interface HeaderProps {
     readonly content?: ReactNode;
+    readonly user: User;
 }
 
-export default async function Header({ content }: HeaderProps) {
-
-    const user = await getCurrentUser();
+export default function Header({ content, user }: HeaderProps) {
 
     return (
         <header className="flex py-4 px-8 bg-foreground items-center w-full justify-between">

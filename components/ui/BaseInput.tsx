@@ -1,4 +1,6 @@
-interface BaseInputProps {
+import { InputHTMLAttributes } from 'react';
+
+interface BaseInputProps extends InputHTMLAttributes<HTMLInputElement> {
     readonly name: string;
     readonly label?: string;
     readonly placeholder?: string;

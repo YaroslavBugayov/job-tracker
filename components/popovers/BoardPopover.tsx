@@ -1,13 +1,24 @@
 'use client';
 
 import { ReactNode, useEffect, useRef, useState } from 'react';
+import { Board, User } from '@prisma/client';
+import { useModals } from '@lib/hooks/use-modals';
+import UpsertBoardModal from '@components/modals/UpsertBoardModal';
 
 interface BoardPopoverProps {
     readonly children: ReactNode;
     readonly description?: string | null;
+    readonly user: User;
+    readonly board: Board;
 }
 
-export default function BoardPopover ({ children, description }: BoardPopoverProps) {
+export default function BoardPopover ({ children, description, user, board }: BoardPopoverProps) {
+
+    const {
+        isOpen: isOpenModal,
+        open: openModal,
+        close: closeModal
+    } = useModals<'createColumn' | 'editBoardInfo' | 'deleteBoard'>();
 
     const [isOpen, setIsOpen] = useState(false);
     const popoverRef = useRef<HTMLDivElement>(null);
@@ -29,14 +40,17 @@ export default function BoardPopover ({ children, description }: BoardPopoverPro
     }, [isOpen]);
 
     const handleCreateColumn = () => {
+        openModal('createColumn');
         setIsOpen(false);
     };
 
     const handleEditBoardInfo = () => {
+        openModal('editBoardInfo');
         setIsOpen(false);
     };
 
     const handleDeleteBoard = () => {
+        openModal('deleteBoard');
         setIsOpen(false);
     };
 
@@ -84,6 +98,8 @@ export default function BoardPopover ({ children, description }: BoardPopoverPro
                     }
                 </div>
             )}
+
+            <UpsertBoardModal isOpen={isOpenModal('editBoardInfo')} user={user} onClose={closeModal} board={board} />
         </div>
     );
 }
