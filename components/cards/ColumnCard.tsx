@@ -1,7 +1,8 @@
 import { Column } from '@prisma/client';
 import { Edit2 } from 'lucide-react';
-import { useModal } from '@lib/hooks/use-modal';
 import UpsertColumnModal from '@components/modals/UpsertColumnModal';
+import UpsertCardModal from '@components/modals/UpsertCardModal';
+import { useModals } from '@lib/hooks/use-modals';
 
 interface ColumnCardProps {
     readonly column: Column;
@@ -9,7 +10,7 @@ interface ColumnCardProps {
 
 export default function ColumnCard({ column }: ColumnCardProps) {
 
-    const { isOpen, open, close } = useModal();
+    const { isOpen, open, close } = useModals<'column' | 'card'>();
 
     return (
         <>
@@ -18,16 +19,32 @@ export default function ColumnCard({ column }: ColumnCardProps) {
                     {column.name}
                     <Edit2
                         size={16}
-                        onClick={open}
+                        onClick={() =>open('column')}
                         className="text-text-secondary hover:text-text-primary hover:cursor-pointer transition-colors"
                     />
                 </h3>
                 <div>
-
+                    <div
+                        className="flex items-center justify-center gap-2 cursor-pointer text-text-secondary hover:text-text-primary hover:cursor-pointer transition-colors"
+                        onClick={() => open('card')}
+                    >
+                        Create card
+                    </div>
                 </div>
             </div>
 
-            <UpsertColumnModal isOpen={isOpen} onClose={close} boardId={column.boardId} column={column} />
+            <UpsertCardModal
+                isOpen={isOpen('card')}
+                onClose={close}
+                columnId={column.id}
+            />
+
+            <UpsertColumnModal
+                isOpen={isOpen('column')}
+                onClose={close}
+                boardId={column.boardId}
+                column={column}
+            />
         </>
     )
 }
