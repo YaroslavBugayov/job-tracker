@@ -32,9 +32,35 @@
   --spacing: 0.25rem;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-dark: var(--text-dark);
+
+  --color-sunset-1: var(--sunset-1);
+  --color-sunset-2: var(--sunset-2);
+  --color-sunset-3: var(--sunset-3);
+  --color-sunset-4: var(--sunset-4);
+  --color-sunset-5: var(--sunset-5);
+  --color-sunset-6: var(--sunset-6);
+
+  --color-sunset-1-lighter: var(--sunset-1-lighter);
+  --color-sunset-2-lighter: var(--sunset-2-lighter);
+  --color-sunset-3-lighter: var(--sunset-3-lighter);
+  --color-sunset-4-lighter: var(--sunset-4-lighter);
+  --color-sunset-5-lighter: var(--sunset-5-lighter);
+  --color-sunset-6-lighter: var(--sunset-6-lighter);
+
+  --color-sunset-1-darker: var(--sunset-1-darker);
+  --color-sunset-2-darker: var(--sunset-2-darker);
+  --color-sunset-3-darker: var(--sunset-3-darker);
+  --color-sunset-4-darker: var(--sunset-4-darker);
+  --color-sunset-5-darker: var(--sunset-5-darker);
+  --color-sunset-6-darker: var(--sunset-6-darker);
+
   --font-montserrat: var(--font-montserrat);
 }
 

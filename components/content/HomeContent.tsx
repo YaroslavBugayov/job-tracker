@@ -4,8 +4,7 @@ import BaseButton from '../ui/BaseButton';
 import { Board, User } from '@prisma/client';
 import UpsertBoardModal from '@components/modals/UpsertBoardModal';
 import { useModal } from '@lib/hooks/use-modal';
-import { getCurrentUser } from '@lib/auth';
-import { redirect } from 'next/navigation';
+import BoardCard from '@components/cards/BoardCard';
 
 interface HomeContentProps {
     readonly user: User;
@@ -23,15 +22,11 @@ export default function HomeContent({ user, boards }: HomeContentProps) {
                     <h1 className="text-2xl font-bold">Welcome back {user.name}</h1>
 
                     <div className={"flex flex-col gap-3 pt-4"}>
-                        <h2 className="text-xl font-bold">Pick or create kanban board</h2>
+                        <h2 className="text-xl">Pick or create kanban board</h2>
 
                         {
                             boards.map((board) => (
-                                <BaseButton key={board.id}
-                                            onClick={() => redirect(`/board/${board.id}`)}
-                                >
-                                    {board.name}
-                                </BaseButton>
+                                <BoardCard key={board.id} board={board} />
                             ))
                         }
 
