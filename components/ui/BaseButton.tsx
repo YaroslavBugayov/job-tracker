@@ -13,14 +13,14 @@ export default function BaseButton({
                                        ...props
                                    }: Props) {
 
-    const base = 'bg-[var(--sunset-1)] text-white rounded-lg hover:cursor-pointer';
+    const base = 'bg-sunset-1 text-white rounded-lg hover:cursor-pointer';
     const variants = {
-        'sunset-1': 'bg-[var(--sunset-1)] hover:bg-[var(--sunset-1-darker)]',
-        'sunset-2': 'bg-[var(--sunset-2)] hover:bg-[var(--sunset-2-darker)]',
-        'sunset-3': 'bg-[var(--sunset-3)] hover:bg-[var(--sunset-3-darker)]',
-        'sunset-4': 'bg-[var(--sunset-4)] hover:bg-[var(--sunset-4-darker)]',
-        'sunset-5': 'bg-[var(--sunset-5)] hover:bg-[var(--sunset-5-darker)] !text-(--text-dark)',
-        'sunset-6': 'bg-[var(--sunset-6)] hover:bg-[var(--sunset-6-darker)] !text-(--text-dark)',
+        'sunset-1': 'bg-sunset-1 hover:bg-sunset-1-darker',
+        'sunset-2': 'bg-sunset-2 hover:bg-sunset-2-darker',
+        'sunset-3': 'bg-sunset-3 hover:bg-sunset-3-darker',
+        'sunset-4': 'bg-sunset-4 hover:bg-sunset-4-darker',
+        'sunset-5': 'bg-sunset-5 hover:bg-sunset-5-darker !text-text-dark',
+        'sunset-6': 'bg-sunset-6 hover:bg-sunset-6-darker !text-text-dark',
     };
     const sizes = {
         small: 'py-2 px-4 text-lg',
