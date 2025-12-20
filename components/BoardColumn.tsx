@@ -4,11 +4,11 @@ import UpsertColumnModal from '@components/modals/UpsertColumnModal';
 import UpsertCardModal from '@components/modals/UpsertCardModal';
 import { useModals } from '@lib/hooks/use-modals';
 
-interface ColumnCardProps {
+interface BoardColumnProps {
     readonly column: Column;
 }
 
-export default function ColumnCard({ column }: ColumnCardProps) {
+export default function BoardColumn({ column }: BoardColumnProps) {
 
     const { isOpen, open, close } = useModals<'column' | 'card'>();
 
