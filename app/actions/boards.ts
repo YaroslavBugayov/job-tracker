@@ -80,6 +80,22 @@ export async function getBoardById(boardId: number) {
     }
 }
 
+export async function getBoards(userId: number) {
+    try {
+        return prisma.board.findMany({
+            where: {
+                userId: userId,
+            },
+            orderBy: {
+                updatedAt: 'desc',
+            },
+        });
+    } catch (error) {
+        console.error('Failed to get boards:', error);
+        return null;
+    }
+}
+
 export async function deleteBoard(boardId: number): Promise<{ success: boolean, error?: string }> {
     try {
         await prisma.board.delete({
