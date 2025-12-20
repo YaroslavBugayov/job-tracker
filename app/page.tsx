@@ -21,7 +21,7 @@ export default async function Home() {
     return (
         <div className="flex min-h-screen font-sans">
             <main className="flex flex-col sm:items-start w-full">
-                <Header />
+                <Header user={user} />
                 <HomeContent user={user} boards={boards} />
             </main>
         </div>

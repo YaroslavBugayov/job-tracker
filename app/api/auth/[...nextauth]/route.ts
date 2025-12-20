@@ -54,6 +54,16 @@ export const authOptions: NextAuthOptions = {
             return token;
         },
         async session({ session, token }) {
+            if (token.email) {
+                const dbUser = await prisma.user.findUnique({
+                    where: { email: token.email }
+                });
+
+                if (!dbUser) {
+                    return null;
+                }
+            }
+
             if (session.user) {
                 session.user.email = token.email;
                 session.user.name = token.name;
