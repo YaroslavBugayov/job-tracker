@@ -57,7 +57,7 @@ export default function UpsertBoardForm({ user, board, onClose }: UpsertBoardFor
                     onClick={onClose}
                     className="px-4 py-2 text-(--text-secondary) hover:text-(--text-primary) hover:cursor-pointer transition-colors"
                 >
-                    Скасувати
+                    Cancel
                 </button>
 
                 <SubmitButton />

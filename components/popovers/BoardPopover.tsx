@@ -6,6 +6,7 @@ import { useModals } from '@lib/hooks/use-modals';
 import UpsertBoardModal from '@components/modals/UpsertBoardModal';
 import { usePopover } from '@lib/hooks/use-popover';
 import DeleteBoardModal from '@components/modals/DeleteBoardModal';
+import CreateColumnModal from '@components/modals/CreateColumnModal';
 
 interface BoardPopoverProps {
     readonly children: ReactNode;
@@ -84,8 +85,9 @@ export default function BoardPopover ({ children, description, user, board }: Bo
                 </div>
             )}
 
-            <DeleteBoardModal isOpen={isOpenModal('deleteBoard')} boardId={board.id} onClose={closeModal} />
+            <CreateColumnModal isOpen={isOpenModal('createColumn')} onClose={closeModal} boardId={board.id} />
             <UpsertBoardModal isOpen={isOpenModal('editBoardInfo')} user={user} onClose={closeModal} board={board} />
+            <DeleteBoardModal isOpen={isOpenModal('deleteBoard')} boardId={board.id} onClose={closeModal} />
         </div>
     );
 }

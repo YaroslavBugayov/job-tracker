@@ -18,7 +18,7 @@ model User {
 
 model Board {
   id          Int      @id @default(autoincrement())
-  name        String
+  name        String   @unique
   description String?
   userId      Int
   user        User     @relation(fields: [userId], references: [id])
@@ -29,7 +29,7 @@ model Board {
 
 model Column {
   id      Int    @id @default(autoincrement())
-  name    String
+  name    String @unique
   boardId Int
   board   Board  @relation(fields: [boardId], references: [id])
   cards   Card[]

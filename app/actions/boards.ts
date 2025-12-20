@@ -67,6 +67,19 @@ export async function upsertBoard(
     };
 }
 
+export async function getBoardById(boardId: number) {
+    try {
+        return await prisma.board.findUnique({
+            where: {
+                id: boardId,
+            },
+        })
+    } catch (error) {
+        console.error('Failed to get board:', error);
+        return null;
+    }
+}
+
 export async function deleteBoard(boardId: number): Promise<{ success: boolean, error?: string }> {
     try {
         await prisma.board.delete({
