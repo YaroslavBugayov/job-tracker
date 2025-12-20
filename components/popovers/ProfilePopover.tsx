@@ -1,8 +1,8 @@
 'use client';
 
 import { signOut } from '@lib/auth';
-import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { usePopover } from '@lib/hooks/use-popover';
 
 interface ProfilePopoverProps {
     readonly user: {
@@ -14,29 +14,12 @@ interface ProfilePopoverProps {
 
 export default function ProfilePopover({ user }: ProfilePopoverProps) {
 
-    const [isOpen, setIsOpen] = useState(false);
-    const popoverRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
-                setIsOpen(false);
-            }
-        }
-
-        if (isOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isOpen]);
+    const { isOpen, setIsOpen, popoverRef } = usePopover();
 
     return (
         <div className="relative h-12" ref={popoverRef}>
             <button
-                onClick={() => setIsOpen(!isOpen)}
+                onClick={() => setIsOpen(prev => !prev)}
                 className="rounded-full focus:outline-none focus:ring-2 focus:ring-(--sunset-5)"
             >
                 <Image

@@ -1,9 +1,10 @@
 'use client';
 
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode } from 'react';
 import { Board, User } from '@prisma/client';
 import { useModals } from '@lib/hooks/use-modals';
 import UpsertBoardModal from '@components/modals/UpsertBoardModal';
+import { usePopover } from '@lib/hooks/use-popover';
 
 interface BoardPopoverProps {
     readonly children: ReactNode;
@@ -20,24 +21,7 @@ export default function BoardPopover ({ children, description, user, board }: Bo
         close: closeModal
     } = useModals<'createColumn' | 'editBoardInfo' | 'deleteBoard'>();
 
-    const [isOpen, setIsOpen] = useState(false);
-    const popoverRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
-                setIsOpen(false);
-            }
-        }
-
-        if (isOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isOpen]);
+    const { isOpen, setIsOpen, popoverRef } = usePopover();
 
     const handleCreateColumn = () => {
         openModal('createColumn');
@@ -72,7 +56,7 @@ export default function BoardPopover ({ children, description, user, board }: Bo
 
     return (
         <div className="relative h-12" ref={popoverRef}>
-            <button onClick={() => setIsOpen(!isOpen)}>
+            <button onClick={() => setIsOpen(prev => !prev)}>
                 {children}
             </button>
 
