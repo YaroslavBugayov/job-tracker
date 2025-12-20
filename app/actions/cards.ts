@@ -3,6 +3,7 @@
 import prisma from '@/prisma/prisma';
 import { treeifyError, z } from 'zod';
 import { UpsertCardActionState } from '@/app/actions/cards.types';
+import { revalidatePath } from 'next/cache';
 
 const UpsertCardSchema = z.object({
     title: z.string().min(3).max(128),
@@ -78,7 +79,7 @@ export async function upsertCard(
             };
         }
 
-        // revalidatePath(`/board/${data.boardId}`, 'page');
+        revalidatePath(`/board/[id]`, 'page');
 
         return {
             success: true

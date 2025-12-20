@@ -80,6 +80,13 @@ export async function getBoardColumns(boardId: number) {
             where: {
                 boardId: boardId,
             },
+            include: {
+                cards: {
+                    orderBy: {
+                        order: 'asc',
+                    },
+                },
+            },
             orderBy: {
                 createdAt: 'asc',
             },

@@ -29,7 +29,7 @@ model Board {
 
 model Column {
   id        Int      @id @default(autoincrement())
-  name      String   @unique
+  name      String
   boardId   Int
   board     Board    @relation(fields: [boardId], references: [id])
   cards     Card[]
