@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Montserrat } from 'next/font/google';
 import './globals.css';
 import { ReactNode } from 'react';
-import Header from '@components/Header';
 
 const montserrat = Montserrat({
     variable: '--font-montserrat',
