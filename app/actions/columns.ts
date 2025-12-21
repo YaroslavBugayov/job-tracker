@@ -97,3 +97,20 @@ export async function getBoardColumns(boardId: number) {
         return [];
     }
 }
+
+export async function deleteColumn(columnId: number): Promise<{ success: boolean, error?: string }> {
+    try {
+        await prisma.column.delete({
+            where: {
+                id: columnId,
+            },
+        });
+
+        revalidatePath('/board/[id]', 'page');
+
+        return { success: true };
+    } catch (error) {
+        console.error('Failed to delete column:', error);
+        return { success: false, error: 'Failed to delete column' };
+    }
+}
